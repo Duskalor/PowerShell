@@ -195,6 +195,7 @@ git rm .\config\foo\bar.toml
 │   ├── skills/                      agent skills, linked into ~/.claude,
 │   │                                ~/.agents and ~/.config/opencode
 │   ├── gga/                         Gentleman Guardian Angel
+│   ├── trafficmonitor/config.ini    taskbar CPU / RAM / GPU / disk meter
 │   └── git/ignore                   global gitignore
 ├── packages/                        winget-core.json, winget.json, scoop.json
 └── Scripts/                         standalone helper scripts
@@ -283,6 +284,29 @@ rg -F "C:\Users" config home
 ```
 
 Anything that turns up in a `Links` entry is a bug. Move it to `Rendered`.
+
+---
+
+## Taskbar system monitor
+
+[TrafficMonitor](https://github.com/zhongyang219/TrafficMonitor) shows CPU,
+RAM, GPU and disk usage in one horizontal row on the left of the taskbar, so
+Task Manager stays closed. It is in `packages/winget-core.json`, and its
+`config.ini` is linked from `config/trafficmonitor/`.
+
+Two things the link cannot carry:
+
+- **Close it before `bootstrap.ps1`.** It rewrites `config.ini` on exit, so a
+  running instance overwrites whatever the link just put in place.
+- **Start with Windows is one manual step.** The program runs elevated, and
+  Windows skips elevated programs listed under the `Run` registry key, so
+  autostart has to be a scheduled task with highest privileges. Let the
+  program create it: right-click the meter → *Options* → *General Settings* →
+  *Auto run when Windows starts*.
+
+Each usage value is followed by its temperature — `CPU: 16 % 39 °C` — for
+CPU, GPU and disk. The temperatures read through LibreHardwareMonitor, which
+needs the elevation the program already has.
 
 ---
 

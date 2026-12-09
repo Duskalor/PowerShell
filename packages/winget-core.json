@@ -28,7 +28,8 @@
 				{ "PackageIdentifier" : "Python.Python.3.13" },
 				{ "PackageIdentifier" : "pnpm.pnpm" },
 				{ "PackageIdentifier" : "Oven-sh.Bun" },
-				{ "PackageIdentifier" : "jqlang.jq" }
+				{ "PackageIdentifier" : "jqlang.jq" },
+				{ "PackageIdentifier" : "zhongyang219.TrafficMonitor.Full" }
 			],
 			"SourceDetails" :
 			{

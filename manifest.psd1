@@ -209,6 +209,28 @@
         @{ Repo = 'config/powertoys/PowerToys Run/Settings/Plugins/Microsoft.Plugin.Shell/ShellPluginSettings_version.txt'; Target = '{LOCALAPPDATA}/Microsoft/PowerToys/PowerToys Run/Settings/Plugins/Microsoft.Plugin.Shell/ShellPluginSettings_version.txt'; Type = 'File' }
         @{ Repo = 'config/powertoys/PowerToys Run/Settings/Plugins/Microsoft.Plugin.Uri/UriSettings.json';                Target = '{LOCALAPPDATA}/Microsoft/PowerToys/PowerToys Run/Settings/Plugins/Microsoft.Plugin.Uri/UriSettings.json';                Type = 'File' }
         @{ Repo = 'config/powertoys/PowerToys Run/Settings/Plugins/Microsoft.Plugin.Uri/UriSettings_version.txt';         Target = '{LOCALAPPDATA}/Microsoft/PowerToys/PowerToys Run/Settings/Plugins/Microsoft.Plugin.Uri/UriSettings_version.txt';         Type = 'File' }
+
+        <#
+            --- TrafficMonitor (taskbar CPU / RAM / GPU / disk meter) ---
+
+            winget installs the portable build into its own package folder and
+            the program reads config.ini from next to the executable, so the
+            target is that folder. The folder name is winget's, not this
+            machine's: package id plus the winget source identifier.
+
+            What the config sets: the taskbar window on, the floating window
+            hidden, docked on the left of the taskbar, one horizontal row of
+            CPU, MEM, GPU and HDD usage plus CPU, GPU and HDD temperature
+            (tbar_display_item = 764, a bitmask: CPU 4 + MEM 8 + GPU 16 +
+            CPU temp 32 + GPU temp 64 + HDD temp 128 + HDD 512), item_order
+            placing each temperature after its usage with an empty label, and
+            hardware monitoring for CPU, GPU and disk (hardware_monitor_item = 7).
+
+            TrafficMonitor writes the whole file on exit. Close it before
+            running bootstrap.ps1, or the running instance overwrites the link
+            target with what it had in memory.
+        #>
+        @{ Repo = 'config/trafficmonitor/config.ini';   Target = '{LOCALAPPDATA}/Microsoft/WinGet/Packages/zhongyang219.TrafficMonitor.Full_Microsoft.Winget.Source_8wekyb3d8bbwe/TrafficMonitor/config.ini'; Type = 'File' }
     )
 
     <#
