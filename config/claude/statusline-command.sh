@@ -246,6 +246,20 @@ else:
 ")
 seg_cwd=$(printf "${BOLD}${BLUE}%s${RESET}" "$display_cwd")
 
+# Make the path clickable (OSC 8 hyperlink to file:///...). Terminals without
+# OSC 8 support just ignore the escape and show the plain text.
+cwd_url=$(echo "$cwd" | run_py -c "
+import sys, urllib.parse
+p = sys.stdin.read().strip().replace('\\\\', '/')
+if p:
+    if not p.startswith('/'):
+        p = '/' + p
+    print('file://' + urllib.parse.quote(p, safe='/:'))
+")
+if [ -n "$cwd_url" ]; then
+  seg_cwd=$(printf '\033]8;;%s\033\\%s\033]8;;\033\\' "$cwd_url" "$seg_cwd")
+fi
+
 # 2. Git branch + dirty markers (✚ staged / ● modified, shown only when > 0)
 if [ -n "$branch" ]; then
   seg_git=$(printf "${GREEN} %s${RESET}" "$branch")
@@ -347,7 +361,7 @@ segs = [s for s in data.split('\0') if s != '']
 DIM = '\033[2m'; RESET = '\033[0m'
 sep = DIM + ' | ' + RESET
 sep_w = len(' | ')
-ansi = re.compile(r'\033\[[0-9;]*m')
+ansi = re.compile(r'\033\[[0-9;]*m|\033\]8;[^\033]*\033\\\\')
 def vw(s):
     return len(ansi.sub('', s))
 if cols <= 0:
