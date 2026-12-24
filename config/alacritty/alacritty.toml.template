@@ -117,5 +117,12 @@ startup_mode = "Maximized"
 TERM = "xterm-256color"
 COLORTERM = "truecolor"
 
+# Full-screen TUIs (Claude Code, nvim, opencode) turn on mouse reporting, so a
+# plain drag goes to the app and Zellij never sees a selection to copy.
+# Shift+drag bypasses the app and selects in Alacritty itself; this makes that
+# selection land in the Windows clipboard on release, no Ctrl+Shift+C needed.
+[selection]
+save_to_clipboard = true
+
 [terminal.shell]
 program = "{LOCALAPPDATA\\}\\Zellij\\zellij.exe"

@@ -363,6 +363,17 @@ code-page dependent.
 
 Check the code page with `chcp` if any Windows tool mangles text this way.
 
+### Selecting text copies nothing in some panes
+
+Full-screen TUIs such as Claude Code, nvim and opencode turn on mouse
+reporting. Zellij then forwards a drag to the app instead of starting its own
+selection, so `copy_on_select` never fires. The copy pipeline itself is fine;
+check it with `'x' | win32yank.exe -i` from any pane.
+
+Hold **Shift** while dragging to select in Alacritty itself.
+`alacritty.toml` sets `[selection] save_to_clipboard = true`, so that selection
+reaches the clipboard on release without `Ctrl+Shift+C`.
+
 ### Zellij logs `Failed to load plugin` on every session start
 
 Upstream Gentleman.Dots puts `"zellij:link"` in `load_plugins`. That built-in
