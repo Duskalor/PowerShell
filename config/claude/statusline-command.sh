@@ -281,14 +281,14 @@ else
   seg_session=""
 fi
 
-# 9. English study progress. The helper is Python, so it only runs inside the
-# English project; every other session stays Node-only.
+# 9. English study progress. The helper is Python and lives in that
+# project, so it only runs there; every other session stays Node-only.
 seg_en=""
 cwd_norm="${cwd//\\//}"
 cwd_norm="${cwd_norm%/}"
 case "${cwd_norm,,}" in
   */rag/ingles)
-    seg_en=$(printf '%s' "$input" | python "$HOME/.claude/statusline-english.py" 2>/dev/null)
+    seg_en=$(printf '%s' "$input" | python "$cwd_norm/scripts/statusline-english.py" 2>/dev/null)
     ;;
 esac
 
